@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>👤 Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Header del perfil -->
+  <div class="profile-header">
+    <img src="https://ionicframework.com/docs/img/demos/avatar.svg" class="profile-avatar" />
+    <h2>Juan Pérez</h2>
+    <p>juan.perez@email.com</p>
+    <ion-button shape="round" size="small" fill="outline" color="light">
+      Editar Perfil
+    </ion-button>
+  </div>
+
+  <!-- Stats del perfil -->
+  <div class="profile-stats">
+    <div class="stat">
+      <h3>128</h3>
+      <p>Posts</p>
+    </div>
+    <div class="stat">
+      <h3>4.2k</h3>
+      <p>Seguidores</p>
+    </div>
+    <div class="stat">
+      <h3>312</h3>
+      <p>Siguiendo</p>
+    </div>
+  </div>
+
+  <!-- Información personal -->
+  <div class="section-title">Información</div>
+
+  <ion-list lines="none" class="info-list">
+    <ion-item>
+      <ion-icon name="call" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <p>Teléfono</p>
+        <h3>+57 300 123 4567</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="location" slot="start" color="danger"></ion-icon>
+      <ion-label>
+        <p>Ciudad</p>
+        <h3>Bogotá, Colombia</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="calendar" slot="start" color="warning"></ion-icon>
+      <ion-label>
+        <p>Miembro desde</p>
+        <h3>Enero 2024</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="briefcase" slot="start" color="success"></ion-icon>
+      <ion-label>
+        <p>Ocupación</p>
+        <h3>Desarrollador</h3>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

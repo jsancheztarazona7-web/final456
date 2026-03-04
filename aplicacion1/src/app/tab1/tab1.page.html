@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inicio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="banner">
+    <img src="https://ionicframework.com/docs/img/demos/avatar.svg" class="avatar" />
+    <h2>¡Hola como te encuentras hoy!</h2>
+    <p>Bienvenido de nuevo</p>
+  </div>
+
+  <!-- Tarjetas -->
+  <div class="cards-grid">
+    <div class="card blue">
+      <ion-icon name="stats-chart"></ion-icon>
+      <h3>120</h3>
+      <p>Actividades</p>
+    </div>
+    <div class="card green">
+      <ion-icon name="checkmark-circle"></ion-icon>
+      <h3>85</h3>
+      <p>Completadas</p>
+    </div>
+    <div class="card orange">
+      <ion-icon name="time"></ion-icon>
+      <h3>35</h3>
+      <p>Pendientes</p>
+    </div>
+    <div class="card purple">
+      <ion-icon name="star"></ion-icon>
+      <h3>4.8</h3>
+      <p>Puntuación</p>
+    </div>
+  </div>
+
+  <!-- Lista de actividades recientes -->
+  <div class="section-title">Actividades Recientes</div>
+
+  <ion-list lines="none" class="activity-list">
+    <ion-item>
+      <ion-avatar slot="start">
+        <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+      </ion-avatar>
+      <ion-label>
+        <h2>Tarea completada</h2>
+        <p>Hace 10 minutos</p>
+      </ion-label>
+      <ion-badge color="success" slot="end">✓</ion-badge>
+    </ion-item>
+
+    <ion-item>
+      <ion-avatar slot="start">
+        <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+      </ion-avatar>
+      <ion-label>
+        <h2>Nuevo mensaje</h2>
+        <p>Hace 30 minutos</p>
+      </ion-label>
+      <ion-badge color="warning" slot="end">!</ion-badge>
+    </ion-item>
+
+    <ion-item>
+      <ion-avatar slot="start">
+        <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+      </ion-avatar>
+      <ion-label>
+        <h2>Actualización disponible</h2>
+        <p>Hace 1 hora</p>
+      </ion-label>
+      <ion-badge color="primary" slot="end">↑</ion-badge>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

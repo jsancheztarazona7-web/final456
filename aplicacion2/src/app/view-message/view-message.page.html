@@ -1,0 +1,42 @@
+<ion-content *ngIf="story">
+  <div class="story-bg" [style.background-image]="'url(' + story.imagen + ')'">
+
+    <!-- Top -->
+    <div class="top-bar">
+      <button class="back-btn" routerLink="/home">
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+      <div class="progress-bar">
+        <div class="fill" [style.background]="story.color"></div>
+      </div>
+    </div>
+
+    <!-- Autor -->
+    <div class="author-row">
+      <img [src]="story.avatar" class="author-avatar" />
+      <div>
+        <h3>{{ story.autor }}</h3>
+        <span>{{ story.tiempo }}</span>
+      </div>
+    </div>
+
+    <!-- Mensaje y acciones -->
+    <div class="bottom-area">
+      <div class="bubble">
+        <p>{{ story.mensaje }}</p>
+      </div>
+      <div class="actions">
+        <button class="btn-action" (click)="liked = !liked">
+          <ion-icon [name]="liked ? 'heart' : 'heart-outline'"
+                    [style.color]="liked ? '#f5576c' : 'white'"></ion-icon>
+          <span>{{ liked ? 'Liked!' : 'Me gusta' }}</span>
+        </button>
+        <button class="btn-action">
+          <ion-icon name="share-outline"></ion-icon>
+          <span>Compartir</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,25 @@
+.section-title {
+  padding: 16px 16px 6px;
+  font-weight: bold;
+  font-size: 13px;
+  color: #463288;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.settings-list {
+  padding: 0 8px;
+  margin-bottom: 8px;
+
+  ion-item {
+    --background: blue  ;
+    --border-radius: 12px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(81, 8, 8, 0.07);
+    font-size: 15px;
+  }
+}
+
+.logout-btn {
+  padding: 20px 16px;
+}

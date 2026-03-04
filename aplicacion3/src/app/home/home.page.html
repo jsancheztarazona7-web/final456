@@ -1,0 +1,165 @@
+<ion-content>
+
+  <div class="screen" *ngIf="pantalla === 'inicio'">
+    <div class="inicio-bg">
+      <div class="stars">
+        <span *ngFor="let s of [1,2,3,4,5,6,7,8,9,10,11,12]" class="star">★</span>
+      </div>
+      <div class="inicio-content">
+        <div class="logo-area">
+          <div class="logo-circle">⚔️</div>
+          <h1 class="titulo-app">Anime<span>Poll</span></h1>
+          <p class="subtitulo">¿Cuál es el mejor anime de todos los tiempos?</p>
+        </div>
+
+        <div class="preview-animes">
+          <div class="preview-chip" *ngFor="let a of animes"
+               [style.background]="a.color + '22'"
+               [style.border-color]="a.color">
+            <span>{{ a.emoji }}</span> {{ a.nombre }}
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <h3>{{ totalVotos }}</h3>
+            <p>Votos totales</p>
+          </div>
+          <div class="stat-box">
+            <h3>{{ animes.length }}</h3>
+            <p>Candidatos</p>
+          </div>
+          <div class="stat-box">
+            <h3>{{ preguntas.length }}</h3>
+            <p>Preguntas</p>
+          </div>
+        </div>
+
+        <button class="btn-primary" (click)="iniciarEncuesta()">
+          🚀 Comenzar Encuesta
+        </button>
+        <button class="btn-secondary" (click)="pantalla = 'resultados'">
+          📊 Ver resultados actuales
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" *ngIf="pantalla === 'encuesta'">
+    <div class="encuesta-header">
+      <button class="btn-back" (click)="pantalla = 'inicio'">← Volver</button>
+      <span class="paso-label">{{ pasoActual + 1 }} / {{ preguntas.length }}</span>
+    </div>
+
+    <!-- Barra de progreso -->
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="progreso"></div>
+      </div>
+      <span class="progress-txt">{{ progreso | number:'1.0-0' }}% completado</span>
+    </div>
+
+    <!-- Pregunta -->
+    <div class="pregunta-card">
+      <div class="pregunta-num">Pregunta {{ pasoActual + 1 }}</div>
+      <h2 class="pregunta-txt">{{ preguntaActual.texto }}</h2>
+
+      <div class="opciones-grid">
+        <button class="opcion-btn"
+                *ngFor="let op of preguntaActual.opciones"
+                [class.selected]="preguntaActual.seleccionada === op"
+                (click)="seleccionarOpcion(op)">
+          <span class="opcion-check">{{ preguntaActual.seleccionada === op ? '✓' : '' }}</span>
+          {{ op }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación -->
+    <div class="nav-btns">
+      <button class="btn-nav btn-prev" (click)="anterior()" [disabled]="pasoActual === 0">
+        ← Anterior
+      </button>
+      <button class="btn-nav btn-next"
+              (click)="siguiente()"
+              [disabled]="!preguntaActual.seleccionada">
+        {{ pasoActual === preguntas.length - 1 ? '✅ Finalizar' : 'Siguiente →' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="screen" *ngIf="pantalla === 'vote'">
+    <div class="vote-header">
+      <h2>🏆 Vota tu favorito</h2>
+      <p>¡Encuesta completada! Ahora elige el mejor anime</p>
+    </div>
+
+    <div class="animes-grid">
+      <div class="anime-card"
+           *ngFor="let a of animes"
+           [class.voted]="animeFavorito?.id === a.id"
+           [style.border-color]="animeFavorito?.id === a.id ? a.color : 'transparent'"
+           (click)="votarAnime(a)">
+
+        <div class="anime-badge" [style.background]="a.color">{{ a.emoji }}</div>
+        <div class="anime-info">
+          <h3>{{ a.nombre }}</h3>
+          <span class="genero-tag">{{ a.genero }}</span>
+          <p>{{ a.descripcion }}</p>
+          <div class="votos-preview">
+            <span [style.color]="a.color">♥ {{ a.votos }} votos</span>
+          </div>
+        </div>
+
+        <div class="vote-overlay" *ngIf="animeFavorito?.id === a.id">
+          ¡Votado! ✓
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" *ngIf="pantalla === 'resultados'">
+    <div class="resultados-header">
+      <h2>📊 Resultados</h2>
+      <p *ngIf="animeFavorito">Votaste por <strong>{{ animeFavorito.nombre }}</strong> {{ animeFavorito.emoji }}</p>
+      <p *ngIf="!animeFavorito">Resultados actuales de la encuesta</p>
+    </div>
+
+    <!-- Ganador -->
+    <div class="ganador-card" [style.border-color]="animeTop[0].color">
+      <div class="corona">👑</div>
+      <div class="ganador-emoji">{{ animeTop[0].emoji }}</div>
+      <h3>{{ animeTop[0].nombre }}</h3>
+      <p>{{ animeTop[0].genero }}</p>
+      <div class="ganador-votos" [style.color]="animeTop[0].color">
+        {{ animeTop[0].votos }} votos · {{ porcentaje(animeTop[0].votos) }}%
+      </div>
+    </div>
+
+    <!-- Barras de resultados -->
+    <div class="barras-section">
+      <div class="barra-item" *ngFor="let a of animeTop; let i = index">
+        <div class="barra-meta">
+          <span class="barra-pos">#{{ i + 1 }}</span>
+          <span class="barra-emoji">{{ a.emoji }}</span>
+          <span class="barra-nombre">{{ a.nombre }}</span>
+          <span class="barra-pct" [style.color]="a.color">{{ porcentaje(a.votos) }}%</span>
+        </div>
+        <div class="barra-track">
+          <div class="barra-fill"
+               [style.width.%]="porcentaje(a.votos)"
+               [style.background]="a.color">
+          </div>
+        </div>
+        <span class="barra-votos">{{ a.votos }} votos</span>
+      </div>
+    </div>
+
+    <div class="resultado-btns">
+      <button class="btn-primary" (click)="reiniciar()">🔄 Hacer otra encuesta</button>
+      <button class="btn-secondary" (click)="pantalla = 'inicio'">🏠 Ir al inicio</button>
+    </div>
+
+  </div>
+
+</ion-content>

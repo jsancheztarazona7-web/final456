@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>📖 Historias</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Banner -->
+  <div class="welcome-banner">
+    <h2>¡Hola! 👋</h2>
+    <p>Tienes <strong>{{ noVistas.length }}</strong> historias nuevas</p>
+  </div>
+
+  <!-- Nuevas -->
+  <div class="stories-section" *ngIf="noVistas.length > 0">
+    <h3 class="section-label">🔴 Nuevas</h3>
+    <div class="stories-scroll">
+      <div class="story-bubble" *ngFor="let s of noVistas"
+           [routerLink]="['/view-message', s.id]"
+           (click)="marcarVisto(s.id)">
+        <div class="ring" [style.border-color]="s.color">
+          <img [src]="s.avatar" />
+        </div>
+        <p>{{ s.autor.split(' ')[0] }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ya vistas -->
+  <div class="stories-section" *ngIf="vistas.length > 0">
+    <h3 class="section-label">✅ Vistas</h3>
+    <div class="stories-scroll">
+      <div class="story-bubble visto" *ngFor="let s of vistas"
+           [routerLink]="['/view-message', s.id]">
+        <div class="ring" style="border-color: #ccc">
+          <img [src]="s.avatar" />
+        </div>
+        <p>{{ s.autor.split(' ')[0] }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista completa -->
+  <h3 class="section-label" style="padding: 12px 16px 4px;">Todas</h3>
+  <div class="story-list">
+    <div class="story-item" *ngFor="let s of historias"
+         [routerLink]="['/view-message', s.id]"
+         (click)="marcarVisto(s.id)">
+      <div class="item-avatar-wrap" [style.border-color]="s.visto ? '#ccc' : s.color">
+        <img [src]="s.avatar" />
+      </div>
+      <div class="item-info">
+        <h4>{{ s.autor }}</h4>
+        <p>{{ s.mensaje }}</p>
+        <span>{{ s.tiempo }}</span>
+      </div>
+      <div class="dot" [style.background]="s.visto ? '#ccc' : s.color"></div>
+    </div>
+  </div>
+
+</ion-content>
